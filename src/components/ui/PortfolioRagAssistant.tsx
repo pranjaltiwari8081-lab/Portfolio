@@ -143,6 +143,7 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
   const [autoSpeak, setAutoSpeak] = useState(true);
   const [isListening, setIsListening] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(SILENCE_PAUSE_SECONDS);
+  const [micStatusError, setMicStatusError] = useState<string | null>(null);
   const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
   const [isThinking, setIsThinking] = useState(false);
   const [input, setInput] = useState('');
@@ -176,8 +177,11 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
   const abortSpeechRef = useRef(false);
+  const speechUnlockedRef = useRef(false);
+  const keepAliveTimerRef = useRef<number | null>(null);
+  const restartTimerRef = useRef<number | null>(null);
 
-  // Refs for uninterrupted continuous 10-second pause speech capture
+  // Refs for uninterrupted continuous 4-second pause speech capture
   const userWantsListeningRef = useRef(false);
   const accumulatedTranscriptRef = useRef('');
   const latestInterimRef = useRef('');
@@ -192,6 +196,34 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
     if (countdownIntervalRef.current !== null) {
       window.clearInterval(countdownIntervalRef.current);
       countdownIntervalRef.current = null;
+    }
+    if (restartTimerRef.current !== null) {
+      window.clearTimeout(restartTimerRef.current);
+      restartTimerRef.current = null;
+    }
+  }, []);
+
+  const clearSpeechKeepAlive = useCallback(() => {
+    if (keepAliveTimerRef.current !== null) {
+      window.clearInterval(keepAliveTimerRef.current);
+      keepAliveTimerRef.current = null;
+    }
+  }, []);
+
+  // Unlock browser speechSynthesis synchronously inside a user gesture (required on HTTPS Chrome/Edge/Safari!)
+  const unlockSpeechSynthesis = useCallback(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.resume();
+      if (!speechUnlockedRef.current) {
+        const primer = new SpeechSynthesisUtterance('');
+        primer.volume = 0;
+        primer.rate = 10;
+        window.speechSynthesis.speak(primer);
+        speechUnlockedRef.current = true;
+      }
+    } catch {
+      // ignore unlock errors
     }
   }, []);
 
@@ -226,11 +258,16 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
 
   const stopSpeaking = useCallback(() => {
     abortSpeechRef.current = true;
+    clearSpeechKeepAlive();
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
     }
     setSpeakingMsgId(null);
-  }, []);
+  }, [clearSpeechKeepAlive]);
 
   const stopListeningSession = useCallback(
     (shouldSend: boolean) => {
@@ -283,12 +320,18 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
       }
 
       abortSpeechRef.current = false;
-      window.speechSynthesis.cancel();
+      clearSpeechKeepAlive();
+      const synth = window.speechSynthesis;
+      const wasActive = synth.speaking || synth.pending;
+      if (wasActive) {
+        synth.cancel();
+      }
+      synth.resume();
 
-      const available = voices.length > 0 ? voices : window.speechSynthesis.getVoices();
+      const available = voices.length > 0 ? voices : synth.getVoices();
       const { voice, isNativeHindi } = findBestVoice(available, lang);
       const textToRead =
-        (lang === 'hi' || lang === 'aw') && !isNativeHindi && romanizedFallback
+        (lang === 'hi' || lang === 'aw') && available.length > 0 && !isNativeHindi && romanizedFallback
           ? romanizedFallback
           : primaryText;
 
@@ -300,23 +343,40 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
       if (sentences.length === 0) return;
       setSpeakingMsgId(msgId);
 
+      // Keep Chrome/Edge speech engine awake during longer responses on HTTPS
+      keepAliveTimerRef.current = window.setInterval(() => {
+        if (synth.speaking && synth.paused) {
+          synth.resume();
+        }
+      }, 3000);
+
       const speakAt = (i: number) => {
         if (abortSpeechRef.current || i >= sentences.length) {
+          clearSpeechKeepAlive();
           setSpeakingMsgId(null);
           return;
         }
         const u = new SpeechSynthesisUtterance(sentences[i]);
         if (voice) u.voice = voice;
-        u.lang = (lang === 'hi' || lang === 'aw') && isNativeHindi ? 'hi-IN' : 'en-IN';
+        u.lang = (lang === 'hi' || lang === 'aw') && (isNativeHindi || available.length === 0) ? 'hi-IN' : 'en-IN';
         u.rate = lang === 'aw' ? 0.92 : lang === 'hi' ? 0.95 : 0.98;
+        u.volume = 1.0;
         u.onend = () => speakAt(i + 1);
-        u.onerror = () => setSpeakingMsgId(null);
-        window.speechSynthesis.speak(u);
+        u.onerror = () => {
+          clearSpeechKeepAlive();
+          setSpeakingMsgId(null);
+        };
+        synth.speak(u);
       };
 
-      setTimeout(() => speakAt(0), 60);
+      // Only delay slightly if we actually cancelled an active utterance; otherwise stay inside the user gesture!
+      if (wasActive) {
+        setTimeout(() => speakAt(0), 80);
+      } else {
+        speakAt(0);
+      }
     },
-    [showToast, speakingMsgId, stopSpeaking, voices]
+    [clearSpeechKeepAlive, showToast, speakingMsgId, stopSpeaking, voices]
   );
 
   const hasNativeHindiVoice = findBestVoice(voices, 'hi').isNativeHindi;
@@ -343,8 +403,10 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
   );
 
   const handleLanguageChange = (newLang: AssistantLanguage) => {
+    unlockSpeechSynthesis();
     stopSpeaking();
     if (isListening) stopListeningSession(false);
+    setMicStatusError(null);
     setLanguage(newLang);
     const msgId = `lang-${newLang}-${Date.now()}`;
     const greeting = GREETINGS_BY_LANG[newLang];
@@ -366,7 +428,7 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
         sources: ['Language Mode'],
       },
     ]);
-    if (autoSpeak && mode === 'speak') {
+    if (autoSpeak) {
       speakText(greeting, newLang, msgId, romanMap[newLang]);
     }
   };
@@ -376,7 +438,9 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
       const text = rawText.trim();
       if (!text || isThinking) return;
 
+      unlockSpeechSynthesis();
       stopSpeaking();
+      setMicStatusError(null);
       setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text, lang: language }]);
       setInput('');
       setIsThinking(true);
@@ -423,14 +487,14 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
           setTimeout(() => executeAgentAction(directAction), 350);
         }
 
-        if (autoSpeak && mode === 'speak') {
+        if (autoSpeak) {
           speakText(result.speakText, replyLang, assistantId, result.romanizedSpeakText);
         }
       } finally {
         setIsThinking(false);
       }
     },
-    [autoSpeak, chatbotUrl, executeAgentAction, isThinking, language, messages, mode, speakText, stopSpeaking]
+    [autoSpeak, chatbotUrl, executeAgentAction, isThinking, language, messages, speakText, stopSpeaking, unlockSpeechSynthesis]
   );
 
   // Ref always pointing to latest handleSend for timeout closure
@@ -457,19 +521,22 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
   }, [clearVoiceTimers, stopListeningSession]);
 
   const startRecognitionInstance = useCallback(
-    (lang: AssistantLanguage) => {
+    (lang: AssistantLanguage, forceLangCode?: string) => {
       const Ctor = getSpeechRecognitionCtor();
       if (!Ctor) {
-        showToast('Voice mic works in Chrome or Edge browser.', 'warning');
+        setMicStatusError('Voice mic requires Chrome, Edge, or Safari.');
+        showToast('Voice mic requires Chrome, Edge, or Safari.', 'warning');
         return;
       }
 
+      // Always create a FRESH instance (fixes Chrome HTTPS bug where reusing an ended instance dies silently!)
       const recognition = new Ctor();
-      recognition.lang = lang === 'en' ? 'en-IN' : 'hi-IN';
+      recognition.lang = forceLangCode || (lang === 'en' ? 'en-IN' : 'hi-IN');
       recognition.continuous = true;
       recognition.interimResults = true;
 
       recognition.onresult = (event) => {
+        setMicStatusError(null);
         let interim = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const res = event.results[i];
@@ -482,31 +549,58 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
         }
         latestInterimRef.current = interim.trim();
         setInput(`${accumulatedTranscriptRef.current} ${latestInterimRef.current}`.trim());
-        // Reset the full 10-second pause countdown on every spoken phrase!
+        // Reset the full 4-second pause countdown on every spoken phrase!
         resetSilenceTimer();
       };
 
       recognition.onerror = (event) => {
-        if (event.error === 'no-speech' && userWantsListeningRef.current) {
-          // Keep waiting quietly through pauses until the 4s silence timer completes
+        const code = event.error || '';
+        if (code === 'no-speech' && userWantsListeningRef.current) {
           return;
         }
-        if (event.error === 'not-allowed') {
+        if (code === 'aborted') {
+          return;
+        }
+        if (code === 'language-not-supported' && recognition.lang !== 'en-IN') {
+          setMicStatusError('hi-IN not available — switched mic to en-IN.');
+          if (userWantsListeningRef.current) {
+            restartTimerRef.current = window.setTimeout(() => {
+              if (userWantsListeningRef.current) startRecognitionInstance(lang, 'en-IN');
+            }, 150);
+          }
+          return;
+        }
+        if (code === 'not-allowed' || code === 'service-not-allowed') {
           stopListeningSession(false);
-          showToast('Microphone blocked. Allow mic permission in browser.', 'warning');
-        } else if (event.error === 'aborted') {
-          // Expected when stopping manually
+          const msg = 'Microphone permission blocked. Click the lock icon in your browser address bar → Allow Microphone.';
+          setMicStatusError(msg);
+          showToast(msg, 'warning');
+          return;
+        }
+        if (code === 'audio-capture') {
+          stopListeningSession(false);
+          const msg = 'No microphone detected. Check your mic connection.';
+          setMicStatusError(msg);
+          showToast(msg, 'warning');
+          return;
+        }
+        if (code === 'network') {
+          stopListeningSession(false);
+          const msg = 'Browser speech service unreachable (check internet or try Chrome/Edge).';
+          setMicStatusError(msg);
+          showToast(msg, 'warning');
+          return;
         }
       };
 
       recognition.onend = () => {
-        // Chrome sometimes auto-ends continuous recognition after a pause; seamlessly keep mic alive until 4s timer ends!
+        // Always spawn a NEW instance after a short delay if still inside the 4s pause window
         if (userWantsListeningRef.current) {
-          try {
-            recognition.start();
-          } catch {
-            // If restart fails, leave timer running so captured text still sends cleanly
-          }
+          restartTimerRef.current = window.setTimeout(() => {
+            if (userWantsListeningRef.current) {
+              startRecognitionInstance(lang, recognition.lang);
+            }
+          }, 150);
         } else {
           setIsListening(false);
         }
@@ -515,14 +609,19 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
       recognitionRef.current = recognition;
       try {
         recognition.start();
-      } catch {
+      } catch (err) {
+        if (userWantsListeningRef.current) {
+          setMicStatusError(err instanceof Error ? err.message : 'Unable to start microphone.');
+        }
         stopListeningSession(false);
       }
     },
     [resetSilenceTimer, showToast, stopListeningSession]
   );
 
-  const toggleListening = () => {
+  const toggleListening = async () => {
+    unlockSpeechSynthesis();
+
     if (isListening) {
       // Tapping mic again sends immediately instead of waiting full 4s
       const captured = stopListeningSession(true);
@@ -534,11 +633,27 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
 
     const Ctor = getSpeechRecognitionCtor();
     if (!Ctor) {
-      showToast('Voice mic works in Chrome or Edge browser.', 'warning');
+      const msg = 'Voice mic works in Chrome, Edge, or Safari (not supported in this browser).';
+      setMicStatusError(msg);
+      showToast(msg, 'warning');
       return;
     }
 
+    // Explicitly trigger HTTPS microphone permission dialog, then immediately release probe track
+    if (typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia) {
+      try {
+        const probeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        probeStream.getTracks().forEach((t) => t.stop());
+      } catch {
+        const msg = 'Microphone blocked on this site. Click the site lock/settings icon in browser address bar → Allow Microphone.';
+        setMicStatusError(msg);
+        showToast(msg, 'warning');
+        return;
+      }
+    }
+
     stopSpeaking();
+    setMicStatusError(null);
     setMode('speak');
     accumulatedTranscriptRef.current = '';
     latestInterimRef.current = '';
@@ -948,8 +1063,13 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
               ))}
             </div>
 
-            {/* Input Footer with 10-Second Pause Countdown */}
+            {/* Input Footer with 4-Second Pause Countdown & Mic Error Display */}
             <div className="border-t border-white/10 bg-surface-300/95 p-3">
+              {micStatusError && (
+                <div className="mb-2 rounded-xl border border-red-500/35 bg-red-500/15 px-3 py-1.5 text-[11px] font-mono text-red-200 leading-snug">
+                  {micStatusError}
+                </div>
+              )}
               {mode === 'speak' && (
                 <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-mono text-emerald-200">
                   <span className="truncate">
@@ -1022,7 +1142,10 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
       {/* Floating Human Agent Toggle Button */}
       <button
         type="button"
-        onClick={() => setIsOpen((v) => !v)}
+        onClick={() => {
+          unlockSpeechSynthesis();
+          setIsOpen((v) => !v);
+        }}
         className="group flex items-center gap-2.5 rounded-full border border-gold-400/55 bg-surface-200/95 p-1.5 sm:pr-4 text-xs font-mono font-semibold text-gold-200 shadow-[0_0_28px_rgba(245,158,11,0.35)] backdrop-blur-xl transition-all hover:scale-105 hover:border-gold-300"
         aria-label="Open Pranjal AI"
         title="Talk to Pranjal (English / हिन्दी / अवधी)"

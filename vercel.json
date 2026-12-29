@@ -11,6 +11,15 @@
   ],
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "microphone=(self), autoplay=(self)"
+        }
+      ]
+    },
+    {
       "source": "/assets/:path*",
       "headers": [
         {

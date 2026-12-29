@@ -69,8 +69,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-background/85 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.55)] backdrop-blur-xl border-b border-white/[0.06]'
-          : 'bg-transparent py-5'
+          ? 'bg-background/85 py-2.5 shadow-[0_4px_30px_rgba(0,0,0,0.55)] backdrop-blur-xl border-b border-white/[0.06]'
+          : 'bg-transparent py-4'
       }`}
     >
       {/* Smooth Scroll Progress Bar */}
@@ -79,38 +79,38 @@ export const Navbar: React.FC<NavbarProps> = ({
         style={{ scaleX }}
       />
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
-        {/* Brand Logo */}
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* Brand Logo — strictly single-line, face-centered avatar */}
         <a
           href="#hero"
-          className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white transition-opacity hover:opacity-90"
+          className="group flex shrink-0 items-center gap-2.5 sm:gap-3 text-white transition-opacity hover:opacity-95"
         >
-          <div className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-gold-400/50 bg-surface-100 shadow-[0_0_15px_rgba(245,158,11,0.25)] group-hover:shadow-[0_0_22px_rgba(245,158,11,0.45)] transition-all">
+          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-gold-400/55 bg-surface-100 shadow-[0_0_15px_rgba(245,158,11,0.28)] group-hover:shadow-[0_0_22px_rgba(245,158,11,0.48)] transition-all">
             <img
               src="/pranjal-profile.jpg"
               alt="Pranjal Tiwari"
-              className="h-full w-full object-cover object-[50%_15%]"
+              className="h-full w-full object-cover object-[50%_18%] scale-[1.35]"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-display text-base font-bold tracking-wider text-slate-100 group-hover:text-gold-300 transition-colors">
+          <div className="flex flex-col justify-center leading-none">
+            <span className="font-display text-sm sm:text-[15px] font-bold tracking-wider text-slate-100 whitespace-nowrap group-hover:text-gold-300 transition-colors">
               PRANJAL TIWARI
             </span>
-            <span className="font-mono text-[10px] text-gold-400 -mt-1 tracking-wider">
+            <span className="font-mono text-[10px] text-gold-400 mt-1 tracking-[0.14em] whitespace-nowrap">
               AI/ML ENGINEER
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-surface-200/55 p-1.5 backdrop-blur-md xl:flex">
+        <nav className="hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-surface-200/65 p-1 backdrop-blur-md xl:flex">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={`relative px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all duration-200 rounded-full ${
+                className={`relative whitespace-nowrap px-3 py-1.5 text-xs font-medium tracking-wide transition-all duration-200 rounded-full ${
                   isActive
                     ? 'text-gold-300 font-semibold shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
@@ -130,23 +130,23 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Action Buttons */}
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden shrink-0 items-center gap-2 md:flex">
           <button
             onClick={onOpenCommandPalette}
-            className="flex items-center gap-2 rounded-xl border border-white/10 bg-surface-100/60 px-3 py-2 text-xs font-mono text-slate-300 backdrop-blur-md transition-all hover:border-cyber-cyan/40 hover:bg-cyber-cyan/10 hover:text-cyber-cyan"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-surface-100/70 px-3 py-2 text-xs font-mono text-slate-300 backdrop-blur-md transition-all hover:border-cyber-cyan/40 hover:bg-cyber-cyan/10 hover:text-cyber-cyan"
             title="Open Quick Launcher (Ctrl+K)"
             aria-label="Open Command Palette"
           >
             <Search className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Search</span>
-            <kbd className="rounded border border-white/15 bg-surface-300 px-1.5 py-0.5 text-[10px] text-slate-400">
+            <span className="hidden lg:inline">Search</span>
+            <kbd className="hidden 2xl:inline rounded border border-white/15 bg-surface-300 px-1.5 py-0.5 text-[10px] text-slate-400">
               Ctrl K
             </kbd>
           </button>
 
           <button
             onClick={onOpenResumeModal}
-            className="flex items-center gap-2 rounded-xl border border-white/10 bg-surface-100/60 px-3.5 py-2 text-xs font-medium text-slate-200 backdrop-blur-md transition-all hover:border-gold-500/40 hover:bg-gold-500/10 hover:text-gold-300"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-surface-100/70 px-3.5 py-2 text-xs font-medium text-slate-200 backdrop-blur-md transition-all hover:border-gold-500/40 hover:bg-gold-500/10 hover:text-gold-300"
           >
             <FileText className="h-3.5 w-3.5 text-gold-400" />
             <span>Resume</span>
@@ -154,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <a
             href="#contact"
-            className="group relative flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 px-4 py-2 text-xs font-semibold text-slate-950 shadow-glow-gold transition-all duration-300 hover:brightness-110"
+            className="group relative flex items-center gap-1.5 whitespace-nowrap overflow-hidden rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 px-4 py-2 text-xs font-semibold text-slate-950 shadow-glow-gold transition-all duration-300 hover:brightness-110"
           >
             <Send className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             <span>Connect</span>
