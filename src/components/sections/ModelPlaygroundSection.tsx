@@ -180,7 +180,7 @@ export const ModelPlaygroundSection: React.FC = () => {
           'ANNSEVA is a live digital ration slot-booking platform built with React, Node.js, Express, MongoDB, and the UPPDS API. It features distribution analytics, QR-verified PDF receipts, and transaction tracking.';
       } else if (q.includes('leetcode') || q.includes('dsa') || q.includes('problems')) {
         response =
-          'Pranjal has solved 350+ LeetCode problems in data structures and algorithms, building strong analytical problem-solving foundations.';
+          'Pranjal has solved 400+ LeetCode problems in Data Structures and Algorithms, building strong analytical problem-solving foundations.';
       } else if (q.includes('agri') || q.includes('crop') || q.includes('price')) {
         response =
           'The Agricultural Price Prediction System (2025–2026) prepares 49,999 records covering 48 crops and 37 states. It builds regression pipelines evaluated using MAE, RMSE, and R-squared, and serves inference through FastAPI.';

@@ -1,5 +1,7 @@
 # Pranjal Tiwari — AI/ML Engineer Portfolio
 
+**Live Portfolio:** [https://portfolio-scxc.vercel.app/](https://portfolio-scxc.vercel.app/)
+
 Modern, responsive, and interactive portfolio website for **Pranjal Tiwari** (`AI/ML Engineer | Machine Learning | Generative AI`), aligned with his resume and built with **React 19**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Vite**.
 
 ---

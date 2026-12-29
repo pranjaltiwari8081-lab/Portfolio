@@ -58,7 +58,7 @@ export const ProjectsSection: React.FC = () => {
             End-to-End <span className="bg-gradient-to-r from-gold-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">AI/ML & Production Systems</span>
           </h2>
           <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-300">
-            All 5 projects from Pranjal's resume: ANNSEVA live platform, Agricultural Price Prediction (49,999 records), Fruit Classification CNN, Gemini AI Chatbot (2024), and Loan Prediction System.
+            All 7 projects from Pranjal&apos;s resume: ANNSEVA, KrishMitra (SIH 2026), Agricultural Price Prediction (49,999 records), Fruit Classification CNN, AI Chatbot (2024), Loan Prediction System, and AI/ML Portfolio Website.
           </p>
 
           {/* Filter Tabs — Clean wrap & touch-friendly */}

@@ -53,7 +53,7 @@ interface UiMessage {
 
 const STORAGE_KEY_URL = 'pranjal_chatbot_api_url';
 const ENV_DEFAULT_URL = (import.meta.env.VITE_CHATBOT_API_URL as string | undefined) || '';
-const SILENCE_PAUSE_SECONDS = 10;
+const SILENCE_PAUSE_SECONDS = 4;
 
 // Custom friendly Human AI Agent avatar wearing a headset
 const HumanAgentIcon: React.FC<{ className?: string }> = ({ className = 'h-6 w-6' }) => (
@@ -488,7 +488,7 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
 
       recognition.onerror = (event) => {
         if (event.error === 'no-speech' && userWantsListeningRef.current) {
-          // Keep waiting quietly through pauses until the 10s silence timer completes
+          // Keep waiting quietly through pauses until the 4s silence timer completes
           return;
         }
         if (event.error === 'not-allowed') {
@@ -500,7 +500,7 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
       };
 
       recognition.onend = () => {
-        // Chrome sometimes auto-ends continuous recognition after a pause; seamlessly keep mic alive until 10s timer ends!
+        // Chrome sometimes auto-ends continuous recognition after a pause; seamlessly keep mic alive until 4s timer ends!
         if (userWantsListeningRef.current) {
           try {
             recognition.start();
@@ -524,7 +524,7 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
 
   const toggleListening = () => {
     if (isListening) {
-      // Tapping mic again sends immediately instead of waiting full 10s
+      // Tapping mic again sends immediately instead of waiting full 4s
       const captured = stopListeningSession(true);
       if (captured) {
         handleSend(captured);
@@ -595,9 +595,9 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
       : 'RAG READY';
 
   const langMeta: Record<AssistantLanguage, { label: string; placeholder: string; speakHint: string }> = {
-    en: { label: 'English', placeholder: 'Ask me anything about my work...', speakHint: 'Tap mic — 10s pause supported' },
-    hi: { label: 'हिन्दी', placeholder: 'मुझसे मेरे काम के बारे में पूछें...', speakHint: 'माइक दबाएँ — 10 सेकंड तक रुक सकते हैं' },
-    aw: { label: 'अवधी (UP)', placeholder: 'हमसे अवधी माँ पूछी...', speakHint: 'माइक दबावा — 10 सेकंड तक रुक सकत हय' },
+    en: { label: 'English', placeholder: 'Ask me anything about my work...', speakHint: 'Tap mic — 4s pause supported' },
+    hi: { label: 'हिन्दी', placeholder: 'मुझसे मेरे काम के बारे में पूछें...', speakHint: 'माइक दबाएँ — 4 सेकंड तक रुक सकते हैं' },
+    aw: { label: 'अवधी (UP)', placeholder: 'हमसे अवधी माँ पूछी...', speakHint: 'माइक दबावा — 4 सेकंड तक रुक सकत हय' },
   };
 
   return (
@@ -991,7 +991,7 @@ export const PortfolioRagAssistant: React.FC<PortfolioRagAssistantProps> = ({
                       ? 'border-emerald-400 bg-emerald-500/25 text-emerald-200 hover:bg-emerald-500/35'
                       : 'border-white/15 bg-surface-200 text-slate-200 hover:border-emerald-400/50 hover:text-emerald-300'
                   }`}
-                  title={isListening ? 'Tap to finish & send now' : 'Speak (10s pause supported)'}
+                  title={isListening ? 'Tap to finish & send now' : 'Speak (4s pause supported)'}
                   aria-label="Toggle microphone"
                 >
                   {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}

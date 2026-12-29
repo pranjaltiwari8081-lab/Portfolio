@@ -77,7 +77,7 @@ export const AboutSection: React.FC = () => {
                     At <strong className="text-white font-semibold">BRLCoe</strong> (2024 – Present), I develop machine learning models and classification pipelines for AI-driven applications, perform data cleaning, exploratory data analysis, feature engineering, model training and validation, and integrate inference workflows through <span className="text-cyber-cyan font-medium">Python REST APIs (FastAPI)</span>.
                   </p>
                   <p>
-                    Skilled in <span className="text-emerald-400 font-medium">Python, SQL, Scikit-Learn, TensorFlow, Keras, XGBoost, and OpenCV</span>, I am deeply interested in <span className="text-purple-400 font-medium">Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), embeddings, Prompt Engineering, and Transformer Architecture</span>. Backed by <strong className="text-amber-400 font-semibold">350+ LeetCode problems solved</strong> and qualifying in the <strong className="text-emerald-300 font-semibold">internal SIH 2026 selection (Problem Statement 33)</strong>.
+                    Skilled in <span className="text-emerald-400 font-medium">Python, SQL, Scikit-learn, TensorFlow, Keras, XGBoost, and OpenCV</span>, I am building expertise in <span className="text-purple-400 font-medium">Generative AI &amp; Agentic AI (LLMs, RAG, LangChain, FAISS, Ollama, Hugging Face, vector search, and tool/function calling)</span>. Backed by <strong className="text-amber-400 font-semibold">400+ LeetCode problems solved</strong> and qualifying in the <strong className="text-emerald-300 font-semibold">internal SIH 2026 selection (Problem Statement 33)</strong>.
                   </p>
                 </div>
               </div>
@@ -89,7 +89,7 @@ export const AboutSection: React.FC = () => {
                   'LLMs, RAG & Embeddings',
                   'Transformer Architecture',
                   'FastAPI & REST APIs',
-                  '350+ LeetCode (DSA)',
+                  '400+ LeetCode (DSA)',
                 ].map((item) => (
                   <span
                     key={item}
@@ -150,7 +150,7 @@ export const AboutSection: React.FC = () => {
                   <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs text-amber-300 font-medium">LeetCode DSA</span>
-                      <span className="font-display text-lg font-bold text-amber-400">350+ Solved</span>
+                      <span className="font-display text-lg font-bold text-amber-400">400+ Solved</span>
                     </div>
                     <p className="mt-0.5 text-[11px] text-slate-400">
                       Consistent practice in data structures and algorithms.

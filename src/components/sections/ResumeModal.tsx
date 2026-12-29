@@ -45,52 +45,62 @@ AI/ML Engineer | Machine Learning | Generative AI
 Ghaziabad, Uttar Pradesh | 8081918618 | pranjal2410217@akgec.ac.in
 LinkedIn: https://${portfolioData.personal.links.linkedinDisplay}
 GitHub: https://${portfolioData.personal.links.githubDisplay}
-LeetCode: ${portfolioData.personal.links.leetcode} (350+ Solved)
+LeetCode: ${portfolioData.personal.links.leetcode} (400+ Solved)
+Portfolio: ${portfolioData.personal.links.portfolio}
+Portfolio Repo: ${portfolioData.personal.links.portfolioRepo}
 
 PROFESSIONAL SUMMARY
-AI/ML Engineer and B.Tech Computer Science student experienced in machine learning pipelines, deep learning, data analysis, and AI application development. Skilled in Python, SQL, Scikit-Learn, TensorFlow, Keras, XGBoost, FastAPI, and REST APIs. Interested in Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), embeddings, and Transformer Architecture. Experienced in data preprocessing, feature engineering, model evaluation, and API integration.
+AI/ML Engineer and B.Tech Computer Science student with hands-on experience in machine learning pipelines, deep learning, data analysis, and AI application development. Skilled in Python, SQL, Scikit-learn, TensorFlow, Keras, XGBoost, and FastAPI. Building expertise in Generative AI and Agentic AI, including LLMs, RAG, embeddings, vector search, and tool/function calling. Experienced in data preprocessing, feature engineering, model evaluation, and REST API integration.
 
 EXPERIENCE
 AI/ML Engineer (2024 – Present)
 BRLCoe
 • Develop machine learning models and classification pipelines for AI-driven applications.
 • Perform data cleaning, exploratory data analysis, feature engineering, model training, and validation.
-• Evaluate model performance using appropriate metrics and integrate inference workflows through Python REST APIs.
-• Collaborate on technical problem-solving, debugging, and application integration.
+• Evaluate model performance and integrate inference workflows through Python REST APIs.
+• Contribute to technical problem-solving, debugging, and application integration.
 
 PROJECTS
 ANNSEVA – Smart Ration Distribution Platform (Live App)
 React, Node.js, Express, MongoDB, UPPDS API
 • Developed a digital ration slot-booking platform integrating government APIs, backend services, and distribution analytics.
-• Implemented QR-verified PDF receipts and transaction tracking to support traceability and operational monitoring.
+• Implemented QR-verified PDF receipts and transaction tracking for improved traceability and operational monitoring.
 Live Link: https://fps-dashboard.onrender.com/
 
+KrishMitra – AI-enabled Farmer-to-Consumer Platform (SIH 2026)
+Python, ML, FastAPI, OSRM Route Optimization
+• Working on an AI-enabled farmer-to-consumer platform featuring agricultural price prediction, demand forecasting, produce-quality classification, and route optimization.
+
 Agricultural Price Prediction System (2025–2026)
-Python, Pandas, NumPy, Scikit-Learn, XGBoost, FastAPI
-• Prepared a dataset of 49,999 records covering 48 crops and 37 states for agricultural price prediction.
-• Built regression pipelines and evaluated predictions using MAE, RMSE, and R-squared; served inference through FastAPI.
+Python, Pandas, NumPy, Scikit-learn, XGBoost, FastAPI
+• Prepared 49,999 records covering 48 crops and 37 states; developed regression pipelines and evaluated predictions using MAE, RMSE, and R-squared. Integrated model inference through FastAPI.
 
 Fruit Classification Using Deep Learning (2025–2026)
 Python, TensorFlow, Keras, CNN, OpenCV
-• Developed an image classification pipeline covering 7 fruit categories and 3 quality classes.
-• Applied image preprocessing, normalization, and augmentation for model training and validation.
+• Developed an image-classification pipeline covering 7 fruit categories and 3 quality classes, using image preprocessing, normalization, and augmentation.
 
 AI Chatbot (2024)
 Python, Gemini API, FastAPI, REST APIs
-• Integrated the Gemini API for contextual response generation in an AI chatbot application.
-• Developed REST endpoints with request validation to support communication between the frontend and backend.
+• Integrated Gemini API for contextual response generation and developed validated REST endpoints for frontend-backend communication.
 
 Loan Prediction System (Live App)
-Python, Scikit-Learn, Pandas, NumPy, SQL
-• Built a loan approval classification pipeline using financial and demographic features, preprocessing, and evaluation.
+Python, Scikit-learn, Pandas, NumPy, SQL
+• Built a loan approval classification pipeline using financial and demographic features, preprocessing, and model evaluation.
+
+AI/ML Engineer Portfolio Website (Live Portfolio)
+React 19, TypeScript, Tailwind CSS, Vite, Framer Motion
+• Developed a responsive portfolio featuring a trilingual AI assistant, interactive AI model playground, skill visualization, command palette, and resume modal.
+• Repository: https://github.com/pranjaltiwari8081-lab/Portfolio
+• Live URL: https://portfolio-scxc.vercel.app/
 
 TECHNICAL SKILLS
 • Programming: Python, SQL, C++, Java, C, JavaScript
-• Machine Learning: Scikit-Learn, XGBoost, Regression, Classification, Feature Engineering, Model Evaluation
-• Deep Learning: TensorFlow, Keras, CNN, RNN, Neural Networks, Computer Vision
-• Generative AI: LLMs, RAG, Prompt Engineering, Transformer Architecture, Embeddings, Gemini API
+• Machine Learning: Scikit-learn, XGBoost, Regression, Classification, Feature Engineering, Model Evaluation
+• Deep Learning: TensorFlow, Keras, CNN, RNN, Neural Networks, Computer Vision, OpenCV
+• Generative AI: LLMs, RAG, Prompt Engineering, Transformer Architecture, Embeddings, Gemini API, Hugging Face
+• Agentic AI & Tools: LangChain, FAISS, Ollama, AI Agents, Tool/Function Calling, Agent Workflows, LangGraph and MCP Fundamentals
 • Data Analysis: Pandas, NumPy, EDA, Statistical Analysis, Matplotlib, Seaborn, Plotly, Power BI
-• Backend & Tools: FastAPI, REST APIs, Node.js, Express.js, MongoDB, Git, GitHub
+• Backend & Developer Tools: FastAPI, REST APIs, Node.js, Express.js, MongoDB, Git, GitHub
 • Core CS: DSA, OOP, DBMS, Operating Systems, Problem-Solving, Communication, Teamwork
 
 EDUCATION
@@ -99,8 +109,8 @@ Ajay Kumar Garg Engineering College, Ghaziabad
 SGPA: 8.5
 
 ACHIEVEMENTS
-• Solved 350+ LeetCode problems in data structures and algorithms.
-• Qualified in the internal SIH 2026 selection for Problem Statement 33.
+• Solved 400+ LeetCode problems in Data Structures and Algorithms.
+• Qualified in the internal Smart India Hackathon (SIH) 2026 selection for Problem Statement 33.
 `;
 
     const blob = new Blob([resumeContent], { type: 'text/plain;charset=utf-8' });
@@ -153,7 +163,7 @@ ACHIEVEMENTS
                 </h3>
                 <p className="font-mono text-[11px] text-emerald-400 flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3" />
-                  <span>Strictly Verified 100% Resume Match</span>
+                  <span>Updated Curriculum Vitae</span>
                 </p>
               </div>
             </div>
@@ -222,7 +232,15 @@ ACHIEVEMENTS
                 </a>
                 <span>•</span>
                 <a href={portfolioData.personal.links.leetcode} target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline">
-                  LeetCode (350+ Solved)
+                  LeetCode (400+ Solved)
+                </a>
+                <span>•</span>
+                <a href={portfolioData.personal.links.portfolio} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline">
+                  Live Portfolio
+                </a>
+                <span>•</span>
+                <a href={portfolioData.personal.links.portfolioRepo} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">
+                  Portfolio Repo
                 </a>
               </div>
             </div>
@@ -316,18 +334,22 @@ ACHIEVEMENTS
                 </div>
                 <div>
                   <strong className="text-white">Deep Learning:</strong>{' '}
-                  <span className="text-slate-300">TensorFlow, Keras, CNN, RNN, Neural Networks, Computer Vision</span>
+                  <span className="text-slate-300">TensorFlow, Keras, CNN, RNN, Neural Networks, Computer Vision, OpenCV</span>
                 </div>
                 <div>
                   <strong className="text-white">Generative AI:</strong>{' '}
-                  <span className="text-slate-300">LLMs, RAG, Prompt Engineering, Transformer Architecture, Embeddings, Gemini API</span>
+                  <span className="text-slate-300">LLMs, RAG, Prompt Engineering, Transformer Architecture, Embeddings, Gemini API, Hugging Face</span>
+                </div>
+                <div>
+                  <strong className="text-white">Agentic AI &amp; Tools:</strong>{' '}
+                  <span className="text-slate-300">LangChain, FAISS, Ollama, AI Agents, Tool/Function Calling, Agent Workflows, LangGraph and MCP Fundamentals</span>
                 </div>
                 <div>
                   <strong className="text-white">Data Analysis:</strong>{' '}
                   <span className="text-slate-300">Pandas, NumPy, EDA, Statistical Analysis, Matplotlib, Seaborn, Plotly, Power BI</span>
                 </div>
                 <div>
-                  <strong className="text-white">Backend & Tools:</strong>{' '}
+                  <strong className="text-white">Backend &amp; Developer Tools:</strong>{' '}
                   <span className="text-slate-300">FastAPI, REST APIs, Node.js, Express.js, MongoDB, Git, GitHub</span>
                 </div>
                 <div>
@@ -367,7 +389,7 @@ ACHIEVEMENTS
               </h2>
               <ul className="space-y-2 list-disc list-inside text-xs text-slate-300">
                 <li>
-                  <strong className="text-white">Solved 350+ LeetCode problems</strong> in data structures and algorithms.
+                  <strong className="text-white">Solved 400+ LeetCode problems</strong> in Data Structures and Algorithms.
                 </li>
                 <li>
                   <strong className="text-white">Qualified in the internal SIH 2026 selection</strong> for Problem Statement 33.

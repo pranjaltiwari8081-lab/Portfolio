@@ -40,10 +40,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) =
   const specializations = [
     'Machine Learning Pipelines (Scikit-Learn & XGBoost)',
     'Deep Learning & Vision (TensorFlow / Keras / CNN)',
-    'Generative AI, LLMs, RAG & Transformers',
+    'Generative AI & Agentic AI (LLMs, RAG, LangChain)',
     'FastAPI REST Endpoints & Model Inference',
-    'Algorithmic Problem Solving (350+ LeetCode)',
-    'Full-Stack Civic Systems (ANNSEVA Live App)',
+    'Algorithmic Problem Solving (400+ LeetCode)',
+    'KrishMitra (SIH 2026) & ANNSEVA Live App',
   ];
 
   const techMarquee = [
@@ -58,6 +58,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) =
     'OpenCV',
     'LLMs',
     'RAG',
+    'LangChain',
+    'FAISS',
+    'Ollama',
+    'Hugging Face',
     'Embeddings',
     'Prompt Engineering',
     'Transformers',
@@ -172,7 +176,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) =
                     </div>
                     <div className="min-w-0">
                       <div className="font-display text-sm font-bold text-white leading-tight">
-                        350+
+                        400+
                       </div>
                       <div className="font-mono text-[10px] text-amber-200 truncate">
                         LeetCode DSA

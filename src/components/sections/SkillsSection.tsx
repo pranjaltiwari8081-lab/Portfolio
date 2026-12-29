@@ -114,7 +114,7 @@ export const SkillsSection: React.FC = () => {
             Engineering & <span className="bg-gradient-to-r from-gold-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">AI Skills Ecosystem</span>
           </h2>
           <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-300">
-            Every technical skill from the resume: Programming, Machine Learning, Deep Learning, Generative AI (LLMs, RAG, Embeddings), Data Analysis, Backend & Tools, and Core CS.
+            Every technical skill from the resume: Programming, Machine Learning, Deep Learning (with OpenCV), Generative AI (with Hugging Face), Agentic AI &amp; Tools (LangChain, FAISS, Ollama, LangGraph &amp; MCP), Data Analysis, Backend &amp; Developer Tools, and Core CS.
           </p>
 
           {/* View Mode Switch & Search Filter Bar */}
@@ -373,10 +373,6 @@ export const SkillsSection: React.FC = () => {
                     <h3 className="font-display text-xl font-bold text-white">
                       {selectedSkill.name}
                     </h3>
-                    <p className="font-mono text-xs text-cyber-cyan flex items-center gap-1">
-                      <CheckCircle2 className="h-3 w-3" />
-                      <span>Verified from Resume</span>
-                    </p>
                   </div>
                 </div>
 
@@ -432,8 +428,8 @@ export const SkillsSection: React.FC = () => {
                 )}
 
                 <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-400">
-                  <span>BRLCoe & Project Verified</span>
-                  <span className="text-emerald-400 font-semibold">Resume Match</span>
+                  <span>{selectedSkill.category}</span>
+                  <span className="text-emerald-400 font-semibold">Core Stack</span>
                 </div>
               </div>
             </GlowCard>

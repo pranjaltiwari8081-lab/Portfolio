@@ -66,11 +66,11 @@ export interface SkillCategory {
 export const portfolioData = {
   personal: {
     name: 'Pranjal Tiwari',
-    role: 'AI/ML Engineer | Machine Learning | Generative AI',
-    headline: 'AI/ML Engineer & Generative AI Builder',
-    subheadline: 'Building end-to-end machine learning pipelines, deep learning models, and Generative AI applications backed by strong CS fundamentals.',
+    role: 'AI/ML Engineer | Machine Learning | Generative AI & Agentic AI',
+    headline: 'AI/ML Engineer | Generative AI & Agentic AI',
+    subheadline: 'Building end-to-end machine learning pipelines, deep learning models, Generative AI & Agentic AI applications backed by strong CS fundamentals.',
     summary:
-      'AI/ML Engineer and B.Tech Computer Science student experienced in machine learning pipelines, deep learning, data analysis, and AI application development. Skilled in Python, SQL, Scikit-Learn, TensorFlow, Keras, XGBoost, FastAPI, and REST APIs. Interested in Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), embeddings, and Transformer Architecture. Experienced in data preprocessing, feature engineering, model evaluation, and API integration.',
+      'AI/ML Engineer and B.Tech Computer Science student with hands-on experience in machine learning pipelines, deep learning, data analysis, and AI application development. Skilled in Python, SQL, Scikit-learn, TensorFlow, Keras, XGBoost, and FastAPI. Building expertise in Generative AI and Agentic AI, including LLMs, RAG, embeddings, vector search, and tool/function calling. Experienced in data preprocessing, feature engineering, model evaluation, and REST API integration.',
     location: 'Ghaziabad, Uttar Pradesh',
     phone: '8081918618',
     phoneFormatted: '+91 8081918618',
@@ -84,6 +84,8 @@ export const portfolioData = {
       linkedinDisplay: 'linkedin.com/in/pranjal-tiwari-375701382',
       leetcode: 'https://leetcode.com/u/PranjalTiwari8081',
       leetcodeDisplay: 'leetcode.com/u/PranjalTiwari8081',
+      portfolio: 'https://portfolio-scxc.vercel.app/',
+      portfolioRepo: 'https://github.com/pranjaltiwari8081-lab/Portfolio',
       emailLink: 'mailto:pranjal2410217@akgec.ac.in',
       phoneLink: 'tel:8081918618',
     },
@@ -91,8 +93,8 @@ export const portfolioData = {
 
   statistics: [
     {
-      value: '350+',
-      numericValue: 350,
+      value: '400+',
+      numericValue: 400,
       suffix: '+',
       label: 'LeetCode Solved',
       subtext: 'Data Structures & Algorithms',
@@ -133,8 +135,8 @@ export const portfolioData = {
       description: [
         'Develop machine learning models and classification pipelines for AI-driven applications.',
         'Perform data cleaning, exploratory data analysis, feature engineering, model training, and validation.',
-        'Evaluate model performance using appropriate metrics and integrate inference workflows through Python REST APIs.',
-        'Collaborate on technical problem-solving, debugging, and application integration.',
+        'Evaluate model performance and integrate inference workflows through Python REST APIs.',
+        'Contribute to technical problem-solving, debugging, and application integration.',
       ],
       technologies: [
         'Python',
@@ -160,10 +162,10 @@ export const portfolioData = {
     summary:
       'Building strong foundations in computer science, algorithms, machine learning pipelines, deep neural networks, Generative AI, and database engineering.',
     relevantFocus: [
-      'Data Structures & Algorithms (350+ LeetCode)',
+      'Data Structures & Algorithms (400+ LeetCode)',
       'Machine Learning & Model Evaluation',
-      'Deep Learning & Computer Vision (CNN, RNN)',
-      'Generative AI, LLMs, RAG & Transformers',
+      'Deep Learning & Computer Vision (CNN, RNN, OpenCV)',
+      'Generative AI & Agentic AI (LLMs, RAG, LangChain)',
       'REST APIs & Backend Services (FastAPI)',
       'Core CS: OOP, DBMS & Operating Systems',
     ],
@@ -199,6 +201,35 @@ export const portfolioData = {
         'Government API integration via UPPDS API for authentic ration data workflows.',
         'QR-verified PDF receipt generation and transaction traceability.',
         'Distribution analytics designed for operational monitoring.',
+      ],
+    },
+    {
+      id: 'krishmitra-platform',
+      title: 'KrishMitra – AI-enabled Farmer-to-Consumer Platform',
+      subtitle: 'SIH 2026 Platform for Pricing, Demand Forecasting, Quality Grading & Route Optimization',
+      category: 'Machine Learning',
+      status: 'SIH 2026',
+      githubUrl: 'https://github.com/pranjaltiwari8081-lab',
+      description:
+        'An AI-enabled farmer-to-consumer platform featuring agricultural price prediction, demand forecasting, produce-quality classification, and OSRM route optimization.',
+      technologies: ['Python', 'ML', 'FastAPI', 'OSRM Route Optimization'],
+      accentColor: '#22c55e',
+      impact:
+        'Connects farmers directly to consumers while assisting with pricing, demand, quality checks, and delivery routing.',
+      metrics: [
+        { label: 'Initiative', value: 'SIH 2026' },
+        { label: 'Core AI', value: 'Price & Demand' },
+        { label: 'Vision', value: 'Quality Class' },
+        { label: 'Routing', value: 'OSRM' },
+      ],
+      features: [
+        'Working on an AI-enabled farmer-to-consumer platform featuring agricultural price prediction, demand forecasting, produce-quality classification, and route optimization.',
+        'Combines ML inference through FastAPI with OSRM-based route optimization.',
+      ],
+      keyHighlights: [
+        'Integrates agricultural price prediction and demand forecasting workflows.',
+        'Includes produce-quality classification for farm-to-consumer transparency.',
+        'Applies OSRM route optimization for efficient direct delivery.',
       ],
     },
     {
@@ -322,6 +353,36 @@ export const portfolioData = {
         'SQL-backed data preparation for reproducible pipeline execution.',
       ],
     },
+    {
+      id: 'ai-ml-portfolio-website',
+      title: 'AI/ML Engineer Portfolio Website',
+      subtitle: 'Responsive Portfolio with Trilingual AI Assistant, Model Playground & Resume Modal',
+      category: 'Full-Stack Web',
+      status: 'Live Portfolio',
+      liveUrl: 'https://portfolio-scxc.vercel.app/',
+      githubUrl: 'https://github.com/pranjaltiwari8081-lab/Portfolio',
+      description:
+        'A responsive portfolio website featuring a trilingual AI assistant (English, Hindi, Awadhi), interactive AI model playground, skill visualization, command palette, and resume modal.',
+      technologies: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'Framer Motion'],
+      accentColor: '#f59e0b',
+      impact:
+        'Showcases verified projects, skills, and interactive AI/ML demos in a fast, screen-friendly web experience.',
+      metrics: [
+        { label: 'Status', value: 'Live Portfolio' },
+        { label: 'Assistant', value: 'EN / HI / AW' },
+        { label: 'Frontend', value: 'React 19 + TS' },
+        { label: 'Motion', value: 'Framer Motion' },
+      ],
+      features: [
+        'Developed a responsive portfolio featuring a trilingual AI assistant, interactive AI model playground, skill visualization, command palette, and resume modal.',
+        'Includes voice + text interaction, server-side /api/chat integration, and GitHub source repository.',
+      ],
+      keyHighlights: [
+        'Interactive Neural Skill Constellation graph and AI Model Playground.',
+        'Trilingual AI assistant supporting English, Hindi, and UP Awadhi with voice mode.',
+        'Open-source repository hosted on GitHub (pranjaltiwari8081-lab/Portfolio).',
+      ],
+    },
   ] as Project[],
 
   skillCategories: [
@@ -332,7 +393,7 @@ export const portfolioData = {
       skills: [
         { name: 'Python', description: 'Primary language for ML pipelines, Deep Learning, FastAPI, Scikit-Learn & data analysis', highlight: true, proficiency: 95, usedInProjects: ['Agricultural Price Prediction', 'Fruit Classification', 'AI Chatbot', 'Loan Prediction'] },
         { name: 'SQL', description: 'Relational querying, data extraction, filtering, and preprocessing pipelines', highlight: true, proficiency: 90, usedInProjects: ['Loan Prediction System'] },
-        { name: 'C++', description: 'Data Structures & Algorithms with 350+ LeetCode problems solved', highlight: true, proficiency: 92, usedInProjects: ['LeetCode 350+'] },
+        { name: 'C++', description: 'Data Structures & Algorithms with 400+ LeetCode problems solved', highlight: true, proficiency: 92, usedInProjects: ['LeetCode 400+'] },
         { name: 'Java', description: 'Object-oriented programming and core computer science fundamentals', proficiency: 82 },
         { name: 'C', description: 'Procedural systems programming and foundational memory concepts', proficiency: 80 },
         { name: 'JavaScript', description: 'Interactive frontend interfaces and Node.js / Express backend services', highlight: true, proficiency: 86, usedInProjects: ['ANNSEVA'] },
@@ -362,6 +423,7 @@ export const portfolioData = {
         { name: 'RNN', description: 'Recurrent Neural Networks for sequential modeling foundations', proficiency: 80 },
         { name: 'Neural Networks', description: 'Deep feedforward and layered architectures, normalization, and optimization', highlight: true, proficiency: 87, usedInProjects: ['Fruit Classification'] },
         { name: 'Computer Vision', description: 'Image preprocessing, normalization, augmentation, and OpenCV workflows', highlight: true, proficiency: 88, usedInProjects: ['Fruit Classification'] },
+        { name: 'OpenCV', description: 'Computer vision preprocessing, resizing, normalization, and augmentation pipelines', highlight: true, proficiency: 88, usedInProjects: ['Fruit Classification'] },
       ],
     },
     {
@@ -375,6 +437,21 @@ export const portfolioData = {
         { name: 'Transformer Architecture', description: 'Self-attention mechanisms, encoder-decoder concepts, and modern LLM foundations', highlight: true, proficiency: 84 },
         { name: 'Embeddings', description: 'Vector representations for semantic similarity, retrieval, and GenAI pipelines', proficiency: 82 },
         { name: 'Gemini API', description: 'Integrating Google Gemini API into FastAPI REST services for contextual chat', highlight: true, proficiency: 90, usedInProjects: ['AI Chatbot'] },
+        { name: 'Hugging Face', description: 'Open-source transformer models, embeddings, and GenAI ecosystem tools', highlight: true, proficiency: 83 },
+      ],
+    },
+    {
+      category: 'Agentic AI & Tools',
+      description: 'Agent workflows, vector search, local LLM tooling, tool/function calling, and orchestration fundamentals.',
+      iconName: 'Sparkles',
+      skills: [
+        { name: 'LangChain', description: 'Building RAG pipelines, chains, prompt templates, and tool-enabled LLM apps', highlight: true, proficiency: 84 },
+        { name: 'FAISS', description: 'Fast vector similarity search and embedding indexing for retrieval workflows', highlight: true, proficiency: 82 },
+        { name: 'Ollama', description: 'Running and testing local open-source LLMs for private AI workflows', proficiency: 81 },
+        { name: 'AI Agents', description: 'Designing goal-driven assistant workflows with context grounding and actions', highlight: true, proficiency: 85, usedInProjects: ['AI/ML Engineer Portfolio Website'] },
+        { name: 'Tool/Function Calling', description: 'Connecting LLMs to structured tools, REST APIs, and deterministic actions', highlight: true, proficiency: 84, usedInProjects: ['AI/ML Engineer Portfolio Website'] },
+        { name: 'Agent Workflows', description: 'Multi-step reasoning, routing, retrieval, and validation pipelines', proficiency: 82 },
+        { name: 'LangGraph & MCP', description: 'Stateful agent orchestration (LangGraph) and Model Context Protocol (MCP) fundamentals', proficiency: 79 },
       ],
     },
     {
@@ -393,7 +470,7 @@ export const portfolioData = {
       ],
     },
     {
-      category: 'Backend & Tools',
+      category: 'Backend & Developer Tools',
       description: 'RESTful inference APIs, full-stack web services, databases, and collaborative version control.',
       iconName: 'Globe',
       skills: [
@@ -411,11 +488,11 @@ export const portfolioData = {
       description: 'Computer science fundamentals paired with strong problem-solving and engineering communication.',
       iconName: 'Award',
       skills: [
-        { name: 'DSA', description: 'Data Structures & Algorithms proven through 350+ solved LeetCode problems', highlight: true, proficiency: 94, usedInProjects: ['LeetCode 350+'] },
+        { name: 'DSA', description: 'Data Structures & Algorithms proven through 400+ solved LeetCode problems', highlight: true, proficiency: 94, usedInProjects: ['LeetCode 400+'] },
         { name: 'OOP', description: 'Object-Oriented Programming principles for maintainable software design', highlight: true, proficiency: 91 },
         { name: 'DBMS', description: 'Database Management Systems, normalization, indexing, and transactions', highlight: true, proficiency: 88 },
         { name: 'Operating Systems', description: 'Processes, threads, scheduling, synchronization, and memory management', proficiency: 85 },
-        { name: 'Problem-Solving', description: 'Analytical breakdown and algorithmic thinking applied to real-world systems', highlight: true, proficiency: 95, usedInProjects: ['LeetCode 350+', 'SIH 2026'] },
+        { name: 'Problem-Solving', description: 'Analytical breakdown and algorithmic thinking applied to real-world systems', highlight: true, proficiency: 95, usedInProjects: ['LeetCode 400+', 'SIH 2026'] },
         { name: 'Communication', description: 'Clear technical collaboration and explanation across project teams', proficiency: 90, usedInProjects: ['BRLCoe'] },
         { name: 'Teamwork', description: 'Collaborative debugging, integration, and delivery in team environments', proficiency: 92, usedInProjects: ['BRLCoe', 'SIH 2026'] },
       ],
@@ -425,11 +502,11 @@ export const portfolioData = {
   achievements: [
     {
       id: 'leetcode-cp',
-      title: '350+ LeetCode Problems Solved',
-      metric: '350+ Solved',
+      title: '400+ LeetCode Problems Solved',
+      metric: '400+ Solved',
       organization: 'LeetCode • DSA',
       description:
-        'Solved 350+ LeetCode problems in data structures and algorithms, sharpening analytical thinking and efficient problem-solving.',
+        'Solved 400+ LeetCode problems in Data Structures and Algorithms, sharpening analytical thinking and efficient problem-solving.',
       profileLink: 'https://leetcode.com/u/PranjalTiwari8081',
       linkText: 'View LeetCode Profile',
       iconName: 'Code',
@@ -524,11 +601,20 @@ export const portfolioData = {
         url: 'https://github.com/pranjaltiwari8081-lab',
       },
       {
+        name: 'Portfolio',
+        description:
+          'Responsive AI/ML Engineer portfolio built with React 19, TypeScript, Tailwind CSS, Vite, Framer Motion, trilingual AI assistant, and model playground.',
+        language: 'React 19 / TypeScript',
+        stars: 'Live Portfolio',
+        tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'Framer Motion'],
+        url: 'https://github.com/pranjaltiwari8081-lab/Portfolio',
+      },
+      {
         name: 'leetcode-dsa-solutions',
         description:
-          '350+ solved problems in data structures and algorithms strengthening algorithmic problem-solving fundamentals.',
+          '400+ solved problems in Data Structures and Algorithms strengthening algorithmic problem-solving fundamentals.',
         language: 'C++ / DSA',
-        stars: '350+ Solved',
+        stars: '400+ Solved',
         tags: ['C++', 'LeetCode', 'DSA'],
         url: 'https://leetcode.com/u/PranjalTiwari8081',
       },

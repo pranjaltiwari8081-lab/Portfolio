@@ -91,7 +91,7 @@ const buildFullResumeContext = (): string => {
     `LOCATION: ${personal.location}`,
     `EMAIL: ${personal.email}`,
     `PHONE / WHATSAPP: ${personal.phoneFormatted}`,
-    `LINKS: GitHub=${personal.links.github} | LinkedIn=${personal.links.linkedin} | LeetCode=${personal.links.leetcode}`,
+    `LINKS: GitHub=${personal.links.github} | LinkedIn=${personal.links.linkedin} | LeetCode=${personal.links.leetcode} | Portfolio=${personal.links.portfolio}`,
     `SUMMARY: ${personal.summary}`,
     `EXPERIENCE:\n${expText}`,
     `PROJECTS:\n${projText}`,
@@ -161,7 +161,7 @@ const buildKnowledgeChunks = (): KnowledgeChunk[] => {
     {
       source: 'Strengths & Hiring',
       topic: 'strengths',
-      text: 'Why hire Pranjal Tiwari: strong DSA (350+ LeetCode), end-to-end ML/DL pipelines, Generative AI/RAG, FastAPI integration, live public-service platform ANNSEVA, 8.5 SGPA, SIH 2026 PS 33.',
+      text: 'Why hire Pranjal Tiwari: strong DSA (400+ LeetCode), end-to-end ML/DL pipelines, Generative AI & Agentic AI (RAG, LangChain, FAISS, Ollama), FastAPI integration, live projects ANNSEVA & Portfolio, KrishMitra (SIH 2026), 8.5 SGPA, SIH 2026 PS 33.',
       phrases: ['why should i hire', 'why hire', 'your strength', 'your strengths', 'what makes you', 'best at', 'strongest skill', 'kyun hire', 'kya khaas', 'हायर क्यों', 'क्या खास', 'ताकत क्या'],
       tokens: ['hire', 'hiring', 'strength', 'strengths', 'recruit', 'recruiter', 'opportunity', 'opportunities', 'intern', 'internship', 'available', 'availability', 'freelance', 'salary', 'goal', 'goals', 'future', 'passion', 'interest', 'interests', 'इंटर्नशिप', 'हायर', 'नौकरी'],
       weight: 3.0,
@@ -190,9 +190,9 @@ const buildKnowledgeChunks = (): KnowledgeChunk[] => {
       weight: 2.6,
     },
     {
-      source: 'All 5 Projects',
+      source: 'All 7 Projects',
       topic: 'all_projects',
-      text: 'ANNSEVA, Agricultural Price Prediction, Fruit Classification CNN, AI Chatbot (2024), Loan Prediction System.',
+      text: 'ANNSEVA, KrishMitra (SIH 2026), Agricultural Price Prediction, Fruit Classification CNN, AI Chatbot (2024), Loan Prediction System, AI/ML Engineer Portfolio Website.',
       phrases: [
         'all projects', 'your projects', 'list projects', 'show projects', 'what have you built', 'projects list',
         'apne project', 'project batao', 'project dikhao', 'kya banaya', 'saare project',
@@ -208,6 +208,14 @@ const buildKnowledgeChunks = (): KnowledgeChunk[] => {
       phrases: ['smart ration', 'ration distribution', 'uppds api', 'qr receipt', 'annseva kya hai', 'annseva batao', 'राशन वितरण', 'अन्नसेवा क्या है', 'अन्नसेवा का हय', 'अन्नसेवा बताओ'],
       tokens: ['annseva', 'ration', 'uppds', 'qr', 'pdf', 'slot', 'fps', 'अन्नसेवा', 'राशन', 'रसीद', 'पर्ची', 'स्लॉट'],
       weight: 3.1,
+    },
+    {
+      source: 'KrishMitra (SIH 2026)',
+      topic: 'krishmitra',
+      text: 'KrishMitra – AI-enabled Farmer-to-Consumer Platform (SIH 2026). Python, ML, FastAPI, OSRM Route Optimization.',
+      phrases: ['krishmitra', 'farmer to consumer', 'route optimization', 'osrm', 'demand forecasting', 'कृषिमित्र'],
+      tokens: ['krishmitra', 'osrm', 'routing', 'demand', 'forecasting', 'कृषिमित्र'],
+      weight: 3.2,
     },
     {
       source: 'Agri Price Prediction',
@@ -242,17 +250,17 @@ const buildKnowledgeChunks = (): KnowledgeChunk[] => {
       weight: 3.1,
     },
     {
-      source: 'Generative AI & RAG',
+      source: 'Generative AI & Agentic AI',
       topic: 'skills_genai',
-      text: 'LLMs, RAG, Prompt Engineering, Transformer Architecture, Embeddings, Gemini API.',
-      phrases: ['generative ai', 'gen ai', 'prompt engineering', 'transformer architecture', 'जनरेटिव एआई'],
-      tokens: ['rag', 'genai', 'llm', 'llms', 'transformer', 'embedding', 'embeddings', 'prompt', 'रैग', 'जनरेटिव', 'एलएलएम', 'ट्रांसफॉर्मर', 'एम्बेडिंग', 'प्रॉम्प्ट'],
+      text: 'LLMs, RAG, Prompt Engineering, Transformer Architecture, Embeddings, Gemini API, Hugging Face, LangChain, FAISS, Ollama, AI Agents, Tool/Function Calling, Agent Workflows, LangGraph and MCP Fundamentals.',
+      phrases: ['generative ai', 'agentic ai', 'gen ai', 'prompt engineering', 'transformer architecture', 'function calling', 'tool calling', 'hugging face', 'vector search', 'जनरेटिव एआई'],
+      tokens: ['rag', 'genai', 'agentic', 'langchain', 'langgraph', 'faiss', 'ollama', 'mcp', 'huggingface', 'llm', 'llms', 'transformer', 'embedding', 'embeddings', 'prompt', 'रैग', 'जनरेटिव', 'एलएलएम', 'ट्रांसफॉर्मर', 'एम्बेडिंग', 'प्रॉम्प्ट'],
       weight: 2.9,
     },
     {
       source: 'Technical Skills',
       topic: 'skills_all',
-      text: '7 resume skill categories.',
+      text: '8 resume skill categories.',
       phrases: ['technical skill', 'tech stack', 'your skill', 'all skill', 'which language', 'coding language', 'programming language', 'skill batao', 'स्किल बताओ', 'स्किल्स बताओ', 'कौशल बताओ', 'कौन सी भाषा', 'का आवत हय', 'क्या आता है'],
       tokens: ['skill', 'skills', 'stack', 'tech', 'technology', 'technologies', 'python', 'sql', 'java', 'c++', 'cpp', 'javascript', 'js', 'tensorflow', 'keras', 'scikit', 'xgboost', 'pandas', 'numpy', 'matplotlib', 'seaborn', 'plotly', 'fastapi', 'node', 'express', 'mongodb', 'powerbi', 'react', 'ml', 'dl', 'ai', 'cnn', 'rnn', 'oop', 'dbms', 'os', 'git', 'github', 'coding', 'language', 'languages', 'स्किल', 'स्किल्स', 'कौशल', 'तकनीक', 'पायथन', 'जावा', 'भाषा'],
       weight: 2.3,
@@ -268,9 +276,9 @@ const buildKnowledgeChunks = (): KnowledgeChunk[] => {
     {
       source: 'Achievements',
       topic: 'achievements',
-      text: '350+ LeetCode problems solved & internal SIH 2026 selection (PS 33).',
+      text: '400+ LeetCode problems solved & internal SIH 2026 selection (PS 33).',
       phrases: ['smart india hackathon', 'sih 2026', 'problem statement 33', 'your achievement', 'उपलब्धि बताओ', 'उपलब्धियाँ'],
-      tokens: ['achievement', 'achievements', 'leetcode', '350', '350+', 'sih', 'hackathon', 'dsa', 'award', 'लीटकोड', 'हैकाथॉन', 'उपलब्धि', 'उपलब्धियाँ', 'अवार्ड', 'सवाल', 'समस्या', 'डीएसए', 'जीत'],
+      tokens: ['achievement', 'achievements', 'leetcode', '400', '400+', 'sih', 'hackathon', 'dsa', 'award', 'लीटकोड', 'हैकाथॉन', 'उपलब्धि', 'उपलब्धियाँ', 'अवार्ड', 'सवाल', 'समस्या', 'डीएसए', 'जीत'],
       weight: 2.9,
     },
     {
@@ -396,7 +404,7 @@ const ACTION_CATALOG = (lang: AssistantLanguage): Record<string, AgentAction> =>
   },
   OPEN_LEETCODE: {
     type: 'open_url',
-    label: 'LeetCode (350+)',
+    label: 'LeetCode (400+)',
     target: portfolioData.personal.links.leetcode,
   },
   COPY_EMAIL: {
@@ -463,14 +471,14 @@ const getLocalFallback = (topic: string, lang: AssistantLanguage, turnIndex: num
 
   const map: Record<string, Record<AssistantLanguage, { text: string; romanized?: string; actionKeys: string[] }>> = {
     help: {
-      en: { text: "You can ask me about my 5 projects (ANNSEVA, Agri Price, Fruit CNN, AI Chatbot, Loan Prediction), my BRLCoe role, my 7 skill areas, AKGEC education (SGPA 8.5), 350+ LeetCode, SIH 2026, or how to reach me!", actionKeys: ['SCROLL_PROJECTS', 'OPEN_RESUME'] },
-      hi: { text: 'आप मुझसे मेरे 5 प्रोजेक्ट्स (ANNSEVA, Agri Price, Fruit CNN, AI Chatbot, Loan Prediction), BRLCoe अनुभव, 7 स्किल श्रेणियों, AKGEC पढ़ाई (SGPA 8.5), 350+ LeetCode, SIH 2026 या संपर्क के बारे में पूछ सकते हैं!', romanized: 'Aap mujhse mere paanch projects, BRLCoe anubhav, skills, AKGEC padhai, 350 plus LeetCode, SIH 2026 ya sampark ke baare mein pooch sakte hain.', actionKeys: ['SCROLL_PROJECTS', 'OPEN_RESUME'] },
-      aw: { text: 'आप हमसे हमरे 5 प्रोजेक्ट, BRLCoe के काम, 7 कौशल, AKGEC के पढ़ाई (SGPA 8.5), 350+ LeetCode, SIH 2026 या संपर्क के बारे माँ कुछ भी पूछ सकत हय!', romanized: 'Aap hamse hamre paanch project, BRLCoe ke kaam, kaushal, AKGEC ke padhai, LeetCode, SIH 2026 ya sampark ke baare maa pooch sakat hay.', actionKeys: ['SCROLL_PROJECTS', 'OPEN_RESUME'] },
+      en: { text: "You can ask me about my 7 projects (ANNSEVA, KrishMitra, Agri Price, Fruit CNN, AI Chatbot, Loan Prediction, Portfolio), my BRLCoe role, my 8 skill areas (including Agentic AI), AKGEC education (SGPA 8.5), 400+ LeetCode, SIH 2026, or how to reach me!", actionKeys: ['SCROLL_PROJECTS', 'OPEN_RESUME'] },
+      hi: { text: 'आप मुझसे मेरे 7 प्रोजेक्ट्स (ANNSEVA, KrishMitra, Agri Price, Fruit CNN, AI Chatbot, Loan Prediction, Portfolio), BRLCoe अनुभव, 8 स्किल श्रेणियों, AKGEC पढ़ाई (SGPA 8.5), 400+ LeetCode, SIH 2026 या संपर्क के बारे में पूछ सकते हैं!', romanized: 'Aap mujhse mere saat projects, BRLCoe anubhav, skills, AKGEC padhai, 400 plus LeetCode, SIH 2026 ya sampark ke baare mein pooch sakte hain.', actionKeys: ['SCROLL_PROJECTS', 'OPEN_RESUME'] },
+      aw: { text: 'आप हमसे हमरे 7 प्रोजेक्ट, BRLCoe के काम, 8 कौशल, AKGEC के पढ़ाई (SGPA 8.5), 400+ LeetCode, SIH 2026 या संपर्क के बारे माँ कुछ भी पूछ सकत हय!', romanized: 'Aap hamse hamre saat project, BRLCoe ke kaam, kaushal, AKGEC ke padhai, 400 plus LeetCode, SIH 2026 ya sampark ke baare maa pooch sakat hay.', actionKeys: ['SCROLL_PROJECTS', 'OPEN_RESUME'] },
     },
     strengths: {
-      en: { text: "I'm open for AI/ML roles, internships, and collaborations! My strengths are end-to-end ML & DL pipelines, Generative AI (LLMs, RAG, Gemini API), FastAPI backend integration, 350+ LeetCode DSA problems, and shipping live projects like ANNSEVA.", actionKeys: ['OPEN_GMAIL', 'OPEN_RESUME'] },
-      hi: { text: 'मैं AI/ML रोल, इंटर्नशिप और प्रोजेक्ट सहयोग के लिए उपलब्ध हूँ! मेरी खासियत है ML/DL पाइपलाइन, Generative AI (RAG, LLMs, Gemini API), FastAPI, 350+ LeetCode और ANNSEVA जैसे लाइव प्रोजेक्ट्स।', romanized: 'Main AI ML role, internship aur project sahyog ke liye uplabdh hoon! Meri khaasiyat hai ML DL pipeline, Generative AI, FastAPI aur 350 plus LeetCode.', actionKeys: ['OPEN_GMAIL', 'OPEN_RESUME'] },
-      aw: { text: 'हम AI/ML के नौकरी, इंटर्नशिप अउर प्रोजेक्ट सहयोग खातिर तैयार हई! हमार मजबूती ML/DL पाइपलाइन, Generative AI (RAG, Gemini API), FastAPI, 350+ LeetCode अउर अन्नसेवा जइसन लाइव प्रोजेक्ट हय।', romanized: 'Ham AI ML ke naukri, internship aur project sahyog khatir taiyaar hai! Hamaar majbooti ML DL, Generative AI, FastAPI aur 350 plus LeetCode hay.', actionKeys: ['OPEN_GMAIL', 'OPEN_RESUME'] },
+      en: { text: "I'm open for AI/ML roles, internships, and collaborations! My strengths are end-to-end ML & DL pipelines, Generative AI & Agentic AI (RAG, LangChain, FAISS, Ollama), FastAPI integration, 400+ LeetCode DSA problems, and projects like ANNSEVA and KrishMitra.", actionKeys: ['OPEN_GMAIL', 'OPEN_RESUME'] },
+      hi: { text: 'मैं AI/ML रोल, इंटर्नशिप और प्रोजेक्ट सहयोग के लिए उपलब्ध हूँ! मेरी खासियत है ML/DL पाइपलाइन, Generative AI और Agentic AI (RAG, LangChain, FAISS, Ollama), FastAPI, 400+ LeetCode और ANNSEVA व KrishMitra जैसे प्रोजेक्ट्स।', romanized: 'Main AI ML role, internship aur project sahyog ke liye uplabdh hoon! Meri khaasiyat hai ML DL pipeline, Generative AI aur Agentic AI, FastAPI aur 400 plus LeetCode.', actionKeys: ['OPEN_GMAIL', 'OPEN_RESUME'] },
+      aw: { text: 'हम AI/ML के नौकरी, इंटर्नशिप अउर प्रोजेक्ट सहयोग खातिर तैयार हई! हमार मजबूती ML/DL पाइपलाइन, Generative AI अउर Agentic AI (RAG, LangChain, FAISS, Ollama), FastAPI, 400+ LeetCode अउर अन्नसेवा व कृषिमित्र प्रोजेक्ट हय।', romanized: 'Ham AI ML ke naukri, internship aur project sahyog khatir taiyaar hai! Hamaar majbooti ML DL, Generative AI aur Agentic AI, FastAPI aur 400 plus LeetCode hay.', actionKeys: ['OPEN_GMAIL', 'OPEN_RESUME'] },
     },
     greeting: {
       en: { text: "Hi! I'm Pranjal Tiwari. Ask me anything about my AI/ML projects, BRLCoe experience, skills, or how we can connect.", actionKeys: [] },
@@ -493,9 +501,14 @@ const getLocalFallback = (topic: string, lang: AssistantLanguage, turnIndex: num
       aw: { text: 'हम 2024 से BRLCoe माँ AI/ML Engineer हई अउर ML मॉडल, EDA अउर Python REST APIs पर काम करत हई।', romanized: 'Ham 2024 se BRLCoe maa AI ML Engineer hai.', actionKeys: ['SCROLL_EXPERIENCE'] },
     },
     all_projects: {
-      en: { text: "I've built 5 resume projects: ANNSEVA (Live App), Agricultural Price Prediction (49,999 records), Fruit Classification CNN, AI Chatbot (2024, Gemini API), and Loan Prediction System (Live App).", actionKeys: ['SCROLL_PROJECTS', 'OPEN_ANNSEVA'] },
-      hi: { text: 'मेरे 5 प्रोजेक्ट्स हैं: ANNSEVA (Live App), Agricultural Price Prediction, Fruit Classification CNN, AI Chatbot (2024), और Loan Prediction System (Live App)।', romanized: 'Mere paanch projects hain: ANNSEVA, Agricultural Price Prediction, Fruit Classification CNN, AI Chatbot 2024, aur Loan Prediction System.', actionKeys: ['SCROLL_PROJECTS', 'OPEN_ANNSEVA'] },
-      aw: { text: 'हम 5 प्रोजेक्ट बनाय हई: अन्नसेवा, खेती के दाम वाला मॉडल, फल पहचानय वाला CNN, AI चैटबॉट (2024) अउर लोन प्रेडिक्शन सिस्टम।', romanized: 'Ham paanch project banay hai: Annseva, kheti ke daam wala model, phal CNN, AI Chatbot 2024 aur Loan Prediction System.', actionKeys: ['SCROLL_PROJECTS', 'OPEN_ANNSEVA'] },
+      en: { text: "I've built 7 resume projects: ANNSEVA (Live App), KrishMitra (SIH 2026), Agricultural Price Prediction (49,999 records), Fruit Classification CNN, AI Chatbot (2024), Loan Prediction System (Live App), and this AI/ML Portfolio Website!", actionKeys: ['SCROLL_PROJECTS', 'OPEN_ANNSEVA'] },
+      hi: { text: 'मेरे 7 प्रोजेक्ट्स हैं: ANNSEVA (Live App), KrishMitra (SIH 2026), Agricultural Price Prediction, Fruit Classification CNN, AI Chatbot (2024), Loan Prediction System, और यह AI/ML Portfolio Website!', romanized: 'Mere saat projects hain: ANNSEVA, KrishMitra, Agricultural Price Prediction, Fruit Classification CNN, AI Chatbot 2024, Loan Prediction System aur Portfolio Website.', actionKeys: ['SCROLL_PROJECTS', 'OPEN_ANNSEVA'] },
+      aw: { text: 'हम 7 प्रोजेक्ट बनाय हई: अन्नसेवा, कृषिमित्र (SIH 2026), खेती के दाम वाला मॉडल, फल पहचानय वाला CNN, AI चैटबॉट (2024), लोन प्रेडिक्शन सिस्टम अउर ई पोर्टफोलियो वेबसाइट!', romanized: 'Ham saat project banay hai: Annseva, KrishMitra, kheti daam model, phal CNN, AI Chatbot 2024, Loan Prediction aur Portfolio Website.', actionKeys: ['SCROLL_PROJECTS', 'OPEN_ANNSEVA'] },
+    },
+    krishmitra: {
+      en: { text: 'KrishMitra (SIH 2026) is my AI-enabled farmer-to-consumer platform using Python, ML, FastAPI, and OSRM route optimization for agricultural price prediction, demand forecasting, produce-quality classification, and delivery routing.', actionKeys: ['SCROLL_PROJECTS'] },
+      hi: { text: 'KrishMitra (SIH 2026) एक AI-आधारित किसान-से-उपभोक्ता प्लेटफ़ॉर्म है जिसमें Python, ML, FastAPI और OSRM से कीमत अनुमान, माँग पूर्वानुमान, गुणवत्ता वर्गीकरण और रूट ऑप्टिमाइज़ेशन है।', romanized: 'KrishMitra SIH 2026 ek AI farmer to consumer platform hai jismein Python, ML, FastAPI aur OSRM route optimization hai.', actionKeys: ['SCROLL_PROJECTS'] },
+      aw: { text: 'कृषिमित्र (SIH 2026) किसान से सीधा ग्राहक तक पहुँचावय वाला AI प्लेटफ़ॉर्म हय जउन Python, ML, FastAPI अउर OSRM रूट ऑप्टिमाइज़ेशन से बना हय।', romanized: 'KrishMitra SIH 2026 kisan se seedha grahak tak pahunchaway wala AI platform hay.', actionKeys: ['SCROLL_PROJECTS'] },
     },
     annseva: {
       en: { text: 'ANNSEVA is my live smart ration slot-booking platform built with React, Node.js, Express, MongoDB, and the UPPDS API with QR-verified PDF receipts.', actionKeys: ['OPEN_ANNSEVA'] },
@@ -523,14 +536,14 @@ const getLocalFallback = (topic: string, lang: AssistantLanguage, turnIndex: num
       aw: { text: 'हमार Loan Prediction System एक लाइव ऐप हय जउन Python, Scikit-Learn अउर SQL से बना हय।', romanized: 'Hamaar Loan Prediction System ek live app hay.', actionKeys: ['SCROLL_PROJECTS'] },
     },
     skills_genai: {
-      en: { text: 'My GenAI stack includes LLMs, RAG, Prompt Engineering, Transformer Architecture, Embeddings, and Gemini API.', actionKeys: ['SCROLL_SKILLS'] },
-      hi: { text: 'Generative AI में मैं LLMs, RAG, Prompt Engineering, Transformers, Embeddings और Gemini API पर काम करता हूँ।', romanized: 'Generative AI mein main LLMs, RAG, Prompt Engineering, Transformers, Embeddings aur Gemini API par kaam karta hoon.', actionKeys: ['SCROLL_SKILLS'] },
-      aw: { text: 'GenAI माँ हम LLMs, RAG, Prompt Engineering, Transformers, Embeddings अउर Gemini API पर काम करत हई।', romanized: 'GenAI maa ham LLMs, RAG, Prompt Engineering, Transformers, Embeddings aur Gemini API par kaam karat hai.', actionKeys: ['SCROLL_SKILLS'] },
+      en: { text: 'My Generative AI & Agentic AI stack includes LLMs, RAG, Prompt Engineering, Transformers, Embeddings, Gemini API, Hugging Face, LangChain, FAISS, Ollama, tool/function calling, agent workflows, LangGraph, and MCP fundamentals.', actionKeys: ['SCROLL_SKILLS'] },
+      hi: { text: 'Generative AI और Agentic AI में मैं LLMs, RAG, Prompt Engineering, Transformers, Embeddings, Hugging Face, LangChain, FAISS, Ollama, Tool Calling और LangGraph व MCP पर काम करता हूँ।', romanized: 'Generative AI aur Agentic AI mein main LLMs, RAG, Hugging Face, LangChain, FAISS, Ollama, Tool Calling, LangGraph aur MCP par kaam karta hoon.', actionKeys: ['SCROLL_SKILLS'] },
+      aw: { text: 'Generative AI अउर Agentic AI माँ हम LLMs, RAG, Hugging Face, LangChain, FAISS, Ollama, Tool Calling, LangGraph अउर MCP पर काम करत हई।', romanized: 'Generative AI aur Agentic AI maa ham LLMs, RAG, Hugging Face, LangChain, FAISS, Ollama, LangGraph aur MCP par kaam karat hai.', actionKeys: ['SCROLL_SKILLS'] },
     },
     skills_all: {
-      en: { text: 'My skills cover 7 categories: Programming, Machine Learning, Deep Learning, Generative AI, Data Analysis (with Power BI), Backend & Tools, and Core CS.', actionKeys: ['SCROLL_SKILLS'] },
-      hi: { text: 'मेरे कौशल 7 श्रेणियों में हैं: Programming, Machine Learning, Deep Learning, Generative AI, Data Analysis, Backend & Tools और Core CS।', romanized: 'Mere skills saat categories mein hain.', actionKeys: ['SCROLL_SKILLS'] },
-      aw: { text: 'हमरे 7 क्षेत्र माँ कौशल हय: प्रोग्रामिंग, ML, DL, GenAI, डेटा एनालिसिस, बैकएंड अउर Core CS।', romanized: 'Hamre saat kshetra maa kaushal hay.', actionKeys: ['SCROLL_SKILLS'] },
+      en: { text: 'My skills cover 8 categories: Programming, Machine Learning, Deep Learning (with OpenCV), Generative AI (with Hugging Face), Agentic AI & Tools (LangChain, FAISS, Ollama, LangGraph & MCP), Data Analysis (with Power BI), Backend & Developer Tools, and Core CS.', actionKeys: ['SCROLL_SKILLS'] },
+      hi: { text: 'मेरे कौशल 8 श्रेणियों में हैं: Programming, Machine Learning, Deep Learning, Generative AI, Agentic AI & Tools (LangChain, FAISS, Ollama), Data Analysis, Backend & Developer Tools और Core CS।', romanized: 'Mere skills aath categories mein hain: Programming, Machine Learning, Deep Learning, Generative AI, Agentic AI, Data Analysis, Backend aur Core CS.', actionKeys: ['SCROLL_SKILLS'] },
+      aw: { text: 'हमरे 8 क्षेत्र माँ कौशल हय: प्रोग्रामिंग, ML, DL, GenAI, Agentic AI (LangChain, FAISS, Ollama), डेटा एनालिसिस, बैकएंड अउर Core CS।', romanized: 'Hamre aath kshetra maa kaushal hay.', actionKeys: ['SCROLL_SKILLS'] },
     },
     education: {
       en: { text: "I'm studying B.Tech CSE (2024–2028) at Ajay Kumar Garg Engineering College, Ghaziabad, with an 8.5 SGPA.", actionKeys: ['SCROLL_EDUCATION'] },
@@ -538,9 +551,9 @@ const getLocalFallback = (topic: string, lang: AssistantLanguage, turnIndex: num
       aw: { text: 'हम AKGEC गाजियाबाद से B.Tech CSE (2024–2028) पढ़त हई, SGPA 8.5 हय।', romanized: 'Ham AKGEC Ghaziabad se B.Tech CSE padhat hai, SGPA 8.5 hay.', actionKeys: ['SCROLL_EDUCATION'] },
     },
     achievements: {
-      en: { text: "I've solved 350+ LeetCode problems in DSA and qualified in the internal SIH 2026 selection for Problem Statement 33.", actionKeys: ['SCROLL_ACHIEVEMENTS', 'OPEN_LEETCODE'] },
-      hi: { text: 'मैंने 350+ LeetCode सवाल हल किए हैं और SIH 2026 Problem Statement 33 के लिए क्वालिफाई हुआ हूँ।', romanized: 'Maine 350 plus LeetCode sawaal hal kiye hain aur SIH 2026 PS 33 ke liye qualify hua hoon.', actionKeys: ['SCROLL_ACHIEVEMENTS', 'OPEN_LEETCODE'] },
-      aw: { text: 'हम 350+ LeetCode सवाल लगाय हई अउर SIH 2026 PS 33 खातिर चुन गय हई।', romanized: 'Ham 350 plus LeetCode sawaal lagay hai aur SIH 2026 PS 33 khatir chun gay hai.', actionKeys: ['SCROLL_ACHIEVEMENTS', 'OPEN_LEETCODE'] },
+      en: { text: "I've solved 400+ LeetCode problems in DSA and qualified in the internal SIH 2026 selection for Problem Statement 33.", actionKeys: ['SCROLL_ACHIEVEMENTS', 'OPEN_LEETCODE'] },
+      hi: { text: 'मैंने DSA में 400+ LeetCode सवाल हल किए हैं और SIH 2026 Problem Statement 33 के लिए क्वालिफाई हुआ हूँ।', romanized: 'Maine 400 plus LeetCode sawaal hal kiye hain aur SIH 2026 PS 33 ke liye qualify hua hoon.', actionKeys: ['SCROLL_ACHIEVEMENTS', 'OPEN_LEETCODE'] },
+      aw: { text: 'हम DSA माँ 400+ LeetCode सवाल लगाय हई अउर SIH 2026 PS 33 खातिर चुन गय हई।', romanized: 'Ham 400 plus LeetCode sawaal lagay hai aur SIH 2026 PS 33 khatir chun gay hai.', actionKeys: ['SCROLL_ACHIEVEMENTS', 'OPEN_LEETCODE'] },
     },
     resume: {
       en: { text: 'Tap below to view, print, or download my resume!', actionKeys: ['OPEN_RESUME'] },

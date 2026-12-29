@@ -67,7 +67,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-skills',
         label: 'Technical Skills',
-        subtitle: '7 resume categories + interactive constellation',
+        subtitle: '8 resume categories + interactive constellation',
         group: 'Navigation',
         icon: <Code2 className="h-4 w-4 text-cyber-cyan" />,
         action: () => navigateTo('skills'),
@@ -83,7 +83,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-projects',
         label: 'Projects Showcase',
-        subtitle: 'All 5 verified projects from resume',
+        subtitle: 'All 7 verified projects from resume',
         group: 'Navigation',
         icon: <FolderGit2 className="h-4 w-4 text-amber-400" />,
         action: () => navigateTo('projects'),
@@ -107,7 +107,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-achievements',
         label: 'Achievements',
-        subtitle: '350+ LeetCode & SIH 2026 PS 33',
+        subtitle: '400+ LeetCode & SIH 2026 PS 33',
         group: 'Navigation',
         icon: <Trophy className="h-4 w-4 text-emerald-400" />,
         action: () => navigateTo('achievements'),
@@ -228,7 +228,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'ext-leetcode',
         label: 'Open LeetCode Profile',
-        subtitle: '350+ Problems Solved',
+        subtitle: '400+ Problems Solved',
         group: 'Profiles',
         icon: <ArrowUpRight className="h-4 w-4 text-amber-400" />,
         action: () => {
