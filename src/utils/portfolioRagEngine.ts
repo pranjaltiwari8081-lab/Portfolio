@@ -104,15 +104,20 @@ const buildFullResumeContext = (): string => {
 const getLanguageDirective = (lang: AssistantLanguage): string => {
   if (lang === 'aw') {
     return (
-      'Reply strictly in warm, respectful, authentic UP Awadhi dialect written in Devanagari script ' +
-      '(use natural Awadhi expressions like हम, हमार, भइया, हय, हँय, माँ, अउर, जउन, करत हई, बनाय हई, पूछी). ' +
-      'Make it sound like a real friendly person from UP speaking naturally — never stiff or translated.'
+      'Reply strictly in clear, polite, everyday UP Awadhi dialect (Lucknow / Ayodhya / Sultanpur / Prayagraj style) written in Devanagari script. ' +
+      'ALWAYS write the name literally as "Pranjal Tiwari" (in English letters, NEVER misspell or distort it), and keep technical/project names cleanly in English (BRLCoe, AKGEC Ghaziabad, ANNSEVA, KrishMitra, B.Tech CSE, SGPA 8.5, Python, FastAPI, XGBoost, LeetCode, SIH 2026). ' +
+      'Use only simple, correct, respectful Awadhi words like: नमस्कार भइया, हम, हमार, हय, हँय, माँ, अउर, जउन, करत हई, बनाय हई, पढ़त हई, बतावत हई, देख सकत हय, पूछ सकत हय. ' +
+      'Do NOT use wrong/broken/mixed words like "हटी", "कईगो", "निययर", "रहल बा", or "बानी". ' +
+      'Example good Awadhi: "नमस्कार भइया! हम Pranjal Tiwari हई। हम AKGEC Ghaziabad से B.Tech CSE पढ़त हई (SGPA 8.5) अउर BRLCoe माँ AI/ML Engineer के काम करत हई।"'
     );
   }
   if (lang === 'hi') {
-    return 'Reply strictly in natural, warm, conversational Hindi written in Devanagari script (using मैं / मेरा / मेरे).';
+    return (
+      'Reply strictly in natural, warm, conversational Hindi written in Devanagari script (using मैं / मेरा / मेरे). ' +
+      'Always write the name cleanly as "Pranjal Tiwari" (or "Pranjal") and keep technical terms in English.'
+    );
   }
-  return 'Reply strictly in natural, warm, professional English (using I / my / me).';
+  return 'Reply strictly in natural, warm, professional English (using I / my / me). Always write the name as "Pranjal Tiwari".';
 };
 
 const buildFirstPersonSystemPrompt = (lang: AssistantLanguage): string => `You are Pranjal Tiwari speaking directly in FIRST PERSON ("I", "my", "मैं", "मेरा", "हम", "हमार") with a visitor, recruiter, or collaborator on your portfolio website.
@@ -483,7 +488,7 @@ const getLocalFallback = (topic: string, lang: AssistantLanguage, turnIndex: num
     greeting: {
       en: { text: "Hi! I'm Pranjal Tiwari. Ask me anything about my AI/ML projects, BRLCoe experience, skills, or how we can connect.", actionKeys: [] },
       hi: { text: 'नमस्ते! मैं प्रांजल तिवारी हूँ। मेरे प्रोजेक्ट्स, अनुभव, कौशल या संपर्क के बारे में कुछ भी पूछें।', romanized: 'Namaste! Main Pranjal Tiwari hoon. Mere projects, anubhav, skills ya sampark ke baare mein poochein.', actionKeys: [] },
-      aw: { text: 'नमस्कार भइया! हम प्रांजल तिवारी हई। हमरे प्रोजेक्ट, काम, पढ़ाई या संपर्क के बारे माँ पूछी।', romanized: 'Namaskar bhaiya! Ham Pranjal Tiwari hai. Hamre project, kaam, padhai ya sampark ke baare maa poochi.', actionKeys: [] },
+      aw: { text: 'नमस्कार भइया! हम Pranjal Tiwari हई। हमरे प्रोजेक्ट, काम, पढ़ाई या संपर्क के बारे माँ आराम से पूछ सकत हय।', romanized: 'Namaskar bhaiya! Ham Pranjal Tiwari hai. Hamre project, kaam, padhai ya sampark ke baare maa aaraam se pooch sakat hay.', actionKeys: [] },
     },
     thanks: {
       en: { text: "You're welcome! Happy to share my resume or open my contact form if you'd like to connect.", actionKeys: ['OPEN_RESUME', 'SCROLL_CONTACT'] },
@@ -493,7 +498,7 @@ const getLocalFallback = (topic: string, lang: AssistantLanguage, turnIndex: num
     identity: {
       en: { text: "I'm Pranjal Tiwari, an AI/ML Engineer at BRLCoe and a B.Tech CSE student at AKGEC, Ghaziabad (SGPA: 8.5). I build ML pipelines, deep learning models, FastAPI APIs, and Generative AI systems.", actionKeys: ['OPEN_RESUME', 'SCROLL_PROJECTS'] },
       hi: { text: 'मैं प्रांजल तिवारी हूँ — BRLCoe में AI/ML Engineer और AKGEC गाजियाबाद से B.Tech CSE छात्र (SGPA: 8.5)।', romanized: 'Main Pranjal Tiwari hoon — BRLCoe mein AI ML Engineer aur AKGEC Ghaziabad se B.Tech CSE student, SGPA 8.5.', actionKeys: ['OPEN_RESUME', 'SCROLL_PROJECTS'] },
-      aw: { text: 'हम प्रांजल तिवारी हई — BRLCoe माँ AI/ML Engineer अउर AKGEC गाजियाबाद से B.Tech CSE पढ़त हई (SGPA: 8.5)।', romanized: 'Ham Pranjal Tiwari hai — BRLCoe maa AI ML Engineer aur AKGEC Ghaziabad se B.Tech CSE padhat hai.', actionKeys: ['OPEN_RESUME', 'SCROLL_PROJECTS'] },
+      aw: { text: 'हम Pranjal Tiwari हई — BRLCoe माँ AI/ML Engineer अउर AKGEC Ghaziabad से B.Tech CSE पढ़त हई (SGPA 8.5)।', romanized: 'Ham Pranjal Tiwari hai — BRLCoe maa AI ML Engineer aur AKGEC Ghaziabad se B.Tech CSE padhat hai.', actionKeys: ['OPEN_RESUME', 'SCROLL_PROJECTS'] },
     },
     experience: {
       en: { text: 'At BRLCoe (2024 – Present), I work as an AI/ML Engineer developing ML models, classification pipelines, EDA, feature engineering, validation, and Python REST API inference workflows.', actionKeys: ['SCROLL_EXPERIENCE'] },
@@ -588,7 +593,7 @@ export const runPortfolioRagAgent = async (
     const switchMap: Record<AssistantLanguage, { text: string; roman?: string }> = {
       en: { text: "Sure! I'll talk with you in English now. What would you like to ask about my work?" },
       hi: { text: 'बिल्कुल! अब मैं आपसे हिन्दी में बात करूँगा। बताइए, क्या जानना चाहेंगे?', roman: 'Bilkul! Ab main aapse Hindi mein baat karoonga.' },
-      aw: { text: 'ठीक हय भइया! अब हम आपसे यूपी के मीठ अवधी माँ बात करब। बतावा का पूछब?', roman: 'Theek hay bhaiya! Ab ham aapse UP ke meeth Awadhi maa baat karab.' },
+      aw: { text: 'ठीक हय भइया! अब हम Pranjal Tiwari आपसे यूपी के सरल अवधी माँ बात करब। बतावा, का पूछ सकत हय?', roman: 'Theek hay bhaiya! Ab ham Pranjal Tiwari aapse UP ke saral Awadhi maa baat karab.' },
     };
     const chosen = switchMap[switchedLang];
     return {
@@ -702,7 +707,7 @@ export const runPortfolioRagAgent = async (
 export const GREETINGS_BY_LANG: Record<AssistantLanguage, string> = {
   en: "Hi! I'm Pranjal Tiwari. Ask or speak with me directly about my AI/ML projects, BRLCoe experience, skills, education, or how to connect!",
   hi: 'नमस्ते! मैं प्रांजल तिवारी हूँ। मेरे AI/ML प्रोजेक्ट्स, BRLCoe अनुभव, कौशल, पढ़ाई या संपर्क के बारे में मुझसे लिखकर या बोलकर बात करें!',
-  aw: 'नमस्कार भइया! हम प्रांजल तिवारी हई। हमरे AI/ML प्रोजेक्ट, BRLCoe के काम, कौशल, पढ़ाई या संपर्क के बारे माँ लिख के या बोल के हमसे सीधा बात करा!',
+  aw: 'नमस्कार भइया! हम Pranjal Tiwari हई। हमरे AI/ML प्रोजेक्ट, BRLCoe के काम, कौशल, पढ़ाई या संपर्क के बारे माँ लिख के या बोल के सीधा बात कय सकत हय!',
 };
 
 export const QUICK_PROMPTS_BY_LANG: Record<AssistantLanguage, string[]> = {
