@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment variables (NEVER commit real API keys!)
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
